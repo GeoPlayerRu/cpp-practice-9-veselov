@@ -15,7 +15,6 @@
 
 #include <clocale>
 #include <fstream>
-#include <cstring>
 #include <iostream>
 
 using namespace std;
@@ -29,8 +28,8 @@ enum MountainType {
 };
 
 struct Peak {
-	char name[20];
-	char country[20];
+	string name;
+	string country;
 	MountainType kind;
 	int height;
 };
@@ -140,11 +139,11 @@ PeakArray filter_peaks(PeakArray peak_array, bool (*predicate)(Peak), int max_si
 	return new_array;
 }
 
-PeakArray filter_by_country(PeakArray peak_array, char country[20]) {
+PeakArray filter_by_country(PeakArray peak_array, string country) {
 	PeakArray new_array = {new Peak[peak_array.size],0};
 	
 	for(int i = 0; i < peak_array.size; i++) {
-		if (strcmp(peak_array.peaks[i].country,country)){
+		if (country == peak_array.peaks[i].country){
 			new_array.peaks[new_array.size] = peak_array.peaks[i];
 			new_array.size++;
 		}
@@ -189,7 +188,7 @@ void transform_by_height(PeakArray peaks, int old_height, int new_height) {
 	}
 }
 
-void replace_heights(PeakArray peak_array,char file[20]) {
+void replace_heights(PeakArray peak_array,string file) {
 	ifstream in;
 	in.open(file);
 	if (in.is_open()) {
@@ -205,7 +204,7 @@ void replace_heights(PeakArray peak_array,char file[20]) {
 	in.close();
 }
 
-void save_peak(Peak peak,char file[20]) {
+void save_peak(Peak peak,string file) {
 	ofstream out(file,ios::binary | ios::out);
 	if (out.is_open()) {
 		out.write((char*)&peak, sizeof(peak));
@@ -217,7 +216,7 @@ void save_peak(Peak peak,char file[20]) {
 	
 }
 
-Peak load_peak(char file[20]) {
+Peak load_peak(string file) {
 	Peak result;
 	
 	ifstream in(file,ios::binary | ios::in);
